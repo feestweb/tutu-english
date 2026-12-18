@@ -2,9 +2,16 @@
 """参考对标账号封面字：卡通圆体逐字微旋转、黄橙渐变、深棕粗描边+白内描边、两侧装饰短线。"""
 from PIL import Image,ImageDraw,ImageFont
 import math,pathlib
-FONT=str(pathlib.Path(__file__).parent.parent/"fonts"/"ZCOOLKuaiLe-Regular.ttf")
+FONT=str(pathlib.Path(__file__).parent.parent/"fonts"/"AlimamaFangYuanTiVF.ttf")
+def _font(size):
+    f=ImageFont.truetype(FONT,size)
+    try: f.set_variation_by_name("Bold-Round")
+    except Exception:
+        try: f.set_variation_by_axes([700,100])
+        except Exception: pass
+    return f
 def char_layer(ch,size):
-    f=ImageFont.truetype(FONT,size); pad=size//3
+    f=_font(size); pad=size//3
     lay=Image.new("RGBA",(size+pad*2,size+pad*2),(0,0,0,0)); d=ImageDraw.Draw(lay)
     xy=(pad,pad//2)
     d.text(xy,ch,font=f,fill=(74,36,4,255),stroke_width=max(8,size//9),stroke_fill=(74,36,4,255))
@@ -31,11 +38,11 @@ def draw_title(bg,txt,size=168,y=30):
             d.line([(sx,y+size//2+dy),(sx+34*flip,y+size//2+dy-14)],fill=(255,190,40),width=11)
     return y+size+34
 def draw_sub(bg,txt,y,size=54):
-    W=bg.width; f=ImageFont.truetype(FONT,size); d=ImageDraw.Draw(bg)
+    W=bg.width; f=_font(size); d=ImageDraw.Draw(bg)
     b=d.textbbox((0,0),txt,font=f,stroke_width=6)
     d.text(((W-(b[2]-b[0]))//2-b[0],y),txt,font=f,fill=(255,255,255),stroke_width=6,stroke_fill=(74,36,4))
 def badge(bg,txt="剑桥 Super Safari 同步 · Level 1"):
-    W,H=bg.size; f=ImageFont.truetype(FONT,42); d=ImageDraw.Draw(bg)
+    W,H=bg.size; f=_font(42); d=ImageDraw.Draw(bg)
     b=d.textbbox((0,0),txt,font=f); w,h=b[2]-b[0],b[3]-b[1]; x,y=(W-w)//2,H-h-48
     d.rounded_rectangle([x-30,y-16,x+w+30,y+h+22],radius=36,fill=(92,52,20))
     d.text((x-b[0],y-b[1]),txt,font=f,fill=(255,231,160))
