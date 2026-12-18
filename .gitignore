@@ -1,3 +1,5 @@
 # 本地中间文件
 work_red_apple/
 角色参考/media-generation-*
+__pycache__/
+*.zip
