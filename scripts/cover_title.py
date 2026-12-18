@@ -14,13 +14,26 @@ def char_layer(ch,size):
     f=_font(size); pad=size//3
     lay=Image.new("RGBA",(size+pad*2,size+pad*2),(0,0,0,0)); d=ImageDraw.Draw(lay)
     xy=(pad,pad//2)
+    # 立体投影层（右下偏移深棕）
+    sh=(xy[0]+size//22,xy[1]+size//16)
+    d.text(sh,ch,font=f,fill=(60,28,2,255),stroke_width=max(8,size//9),stroke_fill=(60,28,2,255))
     d.text(xy,ch,font=f,fill=(74,36,4,255),stroke_width=max(8,size//9),stroke_fill=(74,36,4,255))
     d.text(xy,ch,font=f,fill=(255,255,255,255),stroke_width=max(4,size//18),stroke_fill=(255,255,255,255))
     mask=Image.new("L",lay.size,0); ImageDraw.Draw(mask).text(xy,ch,font=f,fill=255)
     grad=Image.new("RGBA",lay.size)
     for yy in range(lay.height):
-        t=yy/lay.height; ImageDraw.Draw(grad).line([(0,yy),(lay.width,yy)],fill=(255,int(240-95*t),int(140-125*t),255))
+        t=yy/lay.height
+        # 上亮黄 -> 中橙 -> 下深橙红
+        if t<0.45: c=(255,int(246-60*t/0.45),int(170-130*t/0.45),255)
+        else: c=(255,int(186-70*(t-0.45)/0.55),int(40-25*(t-0.45)/0.55),255)
+        ImageDraw.Draw(grad).line([(0,yy),(lay.width,yy)],fill=c)
     lay.paste(grad,(0,0),mask)
+    # 顶部高光
+    gloss=Image.new("RGBA",lay.size,(0,0,0,0))
+    for yy in range(int(lay.height*0.42)):
+        a=int(110*(1-yy/(lay.height*0.42)))
+        ImageDraw.Draw(gloss).line([(0,yy),(lay.width,yy)],fill=(255,255,255,a))
+    lay.paste(Image.alpha_composite(lay,Image.composite(gloss,Image.new("RGBA",lay.size,(0,0,0,0)),mask)),(0,0))
     return lay.crop(lay.getbbox())
 def draw_title(bg,txt,size=168,y=30):
     W=bg.width; layers=[char_layer(c,size) for c in txt]
