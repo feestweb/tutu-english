@@ -17,4 +17,4 @@ while True:
     if sys.stdin.buffer in r:
         d=os.read(0,65536)
         if not d: break
-        s.sendall(d)
+        s.setblocking(1); s.sendall(d); s.setblocking(0)
