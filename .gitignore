@@ -1,0 +1,7 @@
+# 本地素材与成片（大文件，不进 git；原始素材见仓库内 zip 包）
+成片/
+封面/
+scripts/
+work_red_apple/
+角色参考/media-generation-*
+*.mp4
