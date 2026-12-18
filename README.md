@@ -6,6 +6,13 @@
 
 **接手这个项目？先读 [HANDOFF.md](./HANDOFF.md)** —— 那里面是「现在到哪一步、下一步做什么」。本文件是规格手册。
 
+| 文件 | 作用 |
+|---|---|
+| [HANDOFF.md](./HANDOFF.md) | 交接说明：现状、下一步、发布清单、踩过的坑 |
+| [ASSETS.md](./ASSETS.md) | 素材与脚本清单，三个压缩包分别装了什么 |
+| [MUSE_PROMPT.md](./MUSE_PROMPT.md) | 给接手方的启动指令，可直接复制 |
+| [CHAT_LOG.md](./CHAT_LOG.md) | 全过程对话记录与被否决方案的理由 |
+
 ---
 
 ## 一、栏目定位
